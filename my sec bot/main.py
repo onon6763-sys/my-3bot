@@ -135,6 +135,10 @@ def trading_loop():
             time.sleep(3)
         time.sleep(1)
 
+@app.route("/")
+def index():
+    return jsonify({"service": "my-3bot", "ok": True, "state": bot_state})
+
 @app.route("/status")
 def status():
     return jsonify(bot_state)
